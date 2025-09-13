@@ -1,0 +1,225 @@
+.weekend-date-picker {
+  position: relative;
+  display: inline-block;
+}
+
+.date-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: white;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: var(--font-size-sm);
+  min-width: 200px;
+}
+
+.date-picker-trigger:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.date-picker-trigger:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.current-weekend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  flex: 1;
+}
+
+.weekend-label {
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.weekend-dates {
+  font-size: var(--font-size-xs);
+  color: var(--gray-600);
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+  color: var(--gray-400);
+}
+
+.chevron.open {
+  transform: rotate(90deg);
+}
+
+.picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.1);
+  z-index: 998;
+}
+
+.date-picker-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 999;
+  margin-top: var(--space-1);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.picker-header {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.picker-header h3 {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.weekend-options {
+  padding: var(--space-2);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.weekend-option {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  margin-bottom: var(--space-1);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.weekend-option:hover {
+  background: var(--gray-50);
+  border-color: var(--gray-200);
+}
+
+.weekend-option.selected {
+  background: var(--primary-50);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.option-label {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  color: var(--gray-800);
+}
+
+.weekend-option.selected .option-label {
+  color: var(--primary);
+}
+
+.option-dates {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--font-size-xs);
+}
+
+.day-date {
+  color: var(--gray-600);
+}
+
+.weekend-option.selected .day-date {
+  color: var(--primary-700);
+}
+
+.day-date strong {
+  font-weight: 600;
+}
+
+.picker-footer {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-picker {
+  padding: var(--space-1) var(--space-3);
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: var(--font-size-xs);
+  color: var(--gray-700);
+  transition: all 0.2s ease;
+}
+
+.close-picker:hover {
+  background: var(--gray-200);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .date-picker-trigger {
+    min-width: 180px;
+    font-size: var(--font-size-xs);
+  }
+  
+  .date-picker-dropdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 320px;
+    right: auto;
+    margin-top: 0;
+  }
+  
+  .weekend-options {
+    max-height: 250px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .date-picker-trigger,
+  .weekend-option,
+  .chevron {
+    transition: none;
+  }
+  
+  .date-picker-trigger:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .date-picker-trigger {
+    border-width: 2px;
+  }
+  
+  .weekend-option.selected {
+    border-width: 2px;
+    font-weight: 700;
+  }
+}

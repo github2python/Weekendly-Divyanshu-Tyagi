@@ -1,0 +1,48 @@
+/* Theme-specific body classes */
+body.theme-default {
+  --app-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.theme-lazy {
+  --app-gradient: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+}
+
+body.theme-adventurous {
+  --app-gradient: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+}
+
+body.theme-family {
+  --app-gradient: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+}
+
+/* Update app background based on theme */
+.app {
+  background: var(--app-gradient, linear-gradient(135deg, #667eea 0%, #764ba2 100%));
+  transition: background 0.5s ease;
+}
+
+/* Theme-aware component styling */
+.theme-lazy .category-badge,
+.theme-lazy .mood-indicator,
+.theme-lazy .add-btn {
+  filter: hue-rotate(45deg);
+}
+
+.theme-adventurous .category-badge,
+.theme-adventurous .mood-indicator,
+.theme-adventurous .add-btn {
+  filter: hue-rotate(-30deg) saturate(1.2);
+}
+
+.theme-family .category-badge,
+.theme-family .mood-indicator,
+.theme-family .add-btn {
+  filter: hue-rotate(90deg);
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}

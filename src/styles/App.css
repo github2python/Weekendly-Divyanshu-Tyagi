@@ -1,0 +1,103 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.app-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 var(--space-6);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  min-height: calc(100vh - 120px);
+}
+
+.sidebar {
+  width: 350px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xl);
+  height: fit-content;
+  position: sticky;
+  top: var(--space-6);
+}
+
+.content {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.theme-lazy {
+  --theme-primary: var(--lazy-primary);
+  --theme-secondary: var(--lazy-secondary);
+}
+
+.theme-lazy .app {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+}
+
+.theme-adventurous {
+  --theme-primary: var(--adventurous-primary);
+  --theme-secondary: var(--adventurous-secondary);
+}
+
+.theme-adventurous .app {
+  background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+}
+
+.theme-family {
+  --theme-primary: var(--family-primary);
+  --theme-secondary: var(--family-secondary);
+}
+
+.theme-family .app {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .sidebar {
+    width: 100%;
+    position: static;
+  }
+  
+  .app-container {
+    padding: 0 var(--space-4);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: var(--space-4) 0;
+  }
+  
+  .sidebar,
+  .content {
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+}
